@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "dagu-bridge": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/bridge.cjs"
+      ]
+    }
+  }
+}

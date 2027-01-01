@@ -1,0 +1,99 @@
+{
+  "name": "dagu-board",
+  "version": "0.1.0",
+  "description": "在 Mira 内查看并管理本机 Dagu 定时工作流（默认 127.0.0.1:8080）：支持按分组展示任务、实时运行动态、暂停/启用调度、手动立即触发、查看步骤日志及一键启动本机 Dagu 服务。",
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "engines": ">=0.1.2",
+      "category": "agents",
+      "displayName": "Dagu Board",
+      "displayNameZh": "Dagu 任务看板",
+      "icon": "pro.mira/icon.png",
+      "requires": {
+        "host": "local",
+        "os": [
+          "win32",
+          "darwin",
+          "linux"
+        ]
+      },
+      "permissions": [
+        "host:service"
+      ],
+      "functions": {
+        "entry": "pro.mira/functions.js",
+        "timeoutSec": 30
+      },
+      "services": [
+        {
+          "id": "dagu-bridge",
+          "mcp": "dagu-bridge",
+          "idleSec": 180,
+          "tools": [
+            {
+              "name": "overview",
+              "title": "Read local Dagu DAG list, status counts, and live runs",
+              "titleZh": "读取本机 Dagu 任务列表、状态统计与实时运行动态",
+              "writes": false,
+              "timeoutSec": 20
+            },
+            {
+              "name": "logs",
+              "title": "Read latest run logs of a Dagu DAG",
+              "titleZh": "读取单条 Dagu 任务的最近运行步骤与日志",
+              "writes": false,
+              "timeoutSec": 25
+            },
+            {
+              "name": "set_suspended",
+              "title": "Suspend or resume a Dagu DAG schedule",
+              "titleZh": "暂停或启用单条 Dagu 定时任务",
+              "writes": true,
+              "timeoutSec": 20
+            },
+            {
+              "name": "start_dag",
+              "title": "Manually trigger a Dagu DAG run now",
+              "titleZh": "立即手动触发运行一条 Dagu 任务",
+              "writes": true,
+              "timeoutSec": 25
+            },
+            {
+              "name": "start_service",
+              "title": "Start local Dagu daemon in background",
+              "titleZh": "后台启动本机 Dagu 服务",
+              "writes": true,
+              "timeoutSec": 45
+            }
+          ]
+        }
+      ],
+      "contributes": {
+        "apps": [
+          {
+            "id": "board",
+            "title": "Dagu Board",
+            "titleZh": "Dagu 任务",
+            "ui": "pro.mira/ui/board.html",
+            "status": true,
+            "surfaces": [
+              "desktop"
+            ],
+            "icon": "pro.mira/icon.png"
+          }
+        ],
+        "commands": [
+          {
+            "id": "refresh",
+            "title": "Refresh Dagu rail status",
+            "titleZh": "刷新 Dagu 任务状态栏",
+            "run": {
+              "fn": "refreshRail"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
